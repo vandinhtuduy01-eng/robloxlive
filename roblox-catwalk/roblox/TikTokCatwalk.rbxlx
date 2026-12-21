@@ -1,0 +1,21 @@
+<roblox version="4">
+<Item class="Workspace" referent="RBX0">
+  <Properties><string name="Name">Workspace</string></Properties>
+  <Item class="Camera" referent="RBX1"><Properties><string name="Name">Camera</string><CoordinateFrame name="CameraTransform"><X>-0</X><Y>5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame></Properties></Item>
+</Item>
+<Item class="ServerScriptService" referent="RBX2"><Properties><string name="Name">ServerScriptService</string></Properties>
+</Item>
+<Item class="Script" referent="RBX3"><Properties><string name="Name">CatwalkBoot</string><ProtectedString name="Source"><![CDATA[local sm = game:GetService("ServerScriptService")
+local function get(n)
+	local ok, m = pcall(require, sm:WaitForChild(n))
+	if not ok then warn("[boot] require "..n..": "..tostring(m)) end
+	return ok and m or nil
+end
+local cfg = get("Config")
+get("Util"); get("Scenery"); get("Aura"); get("Judgment"); get("Outfit")
+local main = get("Main")
+if main and main.start then task.spawn(main.start) end]]></ProtectedString></Properties></Item>
+<Item class="StarterPlayer" referent="RBX4"><Properties><string name="Name">StarterPlayer</string></Properties>
+  <Item class="StarterPlayerScripts" referent="RBX5"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
+  </Item></Item>
+</roblox>
